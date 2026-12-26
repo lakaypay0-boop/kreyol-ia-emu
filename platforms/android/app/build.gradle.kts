@@ -49,8 +49,8 @@ val armsx2Channel = providers.gradleProperty("armsx2.channel").orElse("stable")
 // Kreyol IA : dépôt du code source de CETTE version modifiée (GPLv3), affiché dans « À propos ».
 // Le workflow GitHub Actions passe -Pkreyolia.sourceUrl=https://github.com/<propriétaire>/<dépôt>,
 // donc le lien pointe toujours vers le dépôt qui a produit l'APK. La valeur par défaut sert aux
-// builds locaux : à remplacer par l'adresse réelle du dépôt une fois créé.
-val kreyolSourceUrl = providers.gradleProperty("kreyolia.sourceUrl").orElse("https://github.com/kreyol-ia/kreyol-ia-emu")
+// builds locaux.
+val kreyolSourceUrl = providers.gradleProperty("kreyolia.sourceUrl").orElse("https://github.com/lakaypay0-boop/kreyol-ia-emu")
     .map { url -> url.trim().takeIf { Regex("https://[A-Za-z0-9._~/-]+").matches(it) } ?: throw GradleException("kreyolia.sourceUrl invalide : $url") }
 // The commit this APK is built from, baked into BuildConfig.GIT_COMMIT so a problem report can name
 // it without depending on the native driver report (which is empty when the core was built outside
