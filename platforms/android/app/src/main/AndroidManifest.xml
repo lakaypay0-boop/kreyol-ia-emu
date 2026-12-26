@@ -234,30 +234,11 @@
             </intent-filter>
         </activity>
 
-        <!--
-            Discord Social SDK's OAuth landing activity. Its voice permissions are handled at the
-            top of this file: RECORD_AUDIO is kept for the emulated PS2 microphone, the rest are
-            removed.
-
-            The scheme must match the redirect URI registered in the Discord developer portal
-            (discord-<application id>) or the browser hands the code back to nothing and the sign-in
-            silently never completes. Same id as kApplicationId in cpp/discord_bridge.cpp.
-
-            Its ForegroundService is deliberately NOT declared — it exists for voice.
-        -->
-        <activity
-            android:name="com.discord.socialsdk.AuthenticationActivity"
-            android:process=":discord"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar"
-            android:launchMode="singleTask"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="${discordAuthScheme}" />
-            </intent-filter>
-        </activity>
+        <!-- Kreyol IA : Discord n'est pas intégré. L'activité d'authentification du SDK Discord
+             (com.discord.socialsdk.AuthenticationActivity, exportée avec un schéma discord-…) est
+             retirée : sa classe n'existe pas sans le SDK et elle n'a aucune raison d'être
+             joignable. DiscordService / DiscordAuthActivity restent déclarés mais non exportés et
+             jamais démarrés (DiscordPresence.available() vaut false). -->
 
         <!-- Voice-only; we never start a call, and a declared foreground service we never use is
              just Play-review surface. -->

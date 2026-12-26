@@ -259,7 +259,7 @@ internal fun Ps2InGameMenu() {
             // Then the quick menu's other tabs, and PS2 Mode's own lists.
             addAll(tabs)
             add(ra)
-            add(friends)
+            if (com.armsx2.BuildConfig.DISCORD_ENABLED) add(friends) // Kreyol IA : Discord non intégré
             add(hosting)
             // One way into the settings, as the console has one: this game's, or every game's.
             add(

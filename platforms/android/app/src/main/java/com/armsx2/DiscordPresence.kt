@@ -337,9 +337,10 @@ object DiscordPresence {
      * true meanwhile: hiding the feature and then revealing it a second later looks broken, while
      * the reverse is invisible on a build that has the SDK.
      */
-    private val helperAvailable = mutableStateOf(true)
+    private val helperAvailable = mutableStateOf(BuildConfig.DISCORD_ENABLED)
 
-    fun available(): Boolean = helperAvailable.value
+    // Kreyol IA : toujours false quand Discord est compilé hors de l'application.
+    fun available(): Boolean = BuildConfig.DISCORD_ENABLED && helperAvailable.value
 
     // A saved sign-in survives temporary disconnects. Enabling Discord alone only starts setup.
     private val hasSignIn by lazy { mutableStateOf(savedToken.isNotBlank()) }

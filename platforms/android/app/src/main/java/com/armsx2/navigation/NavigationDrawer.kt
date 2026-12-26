@@ -235,7 +235,11 @@ private fun DrawerContent(selected: AppRoute, onNavigate: (AppRoute) -> Unit, on
         // what changed without leaving for a browser — the GitHub row above is still there for
         // anyone who wants the repo itself.
         DrawerItem("news.title", "📰", AppRoute.News),
-        DrawerItem("friends.title", "👥", AppRoute.Friends, friendsBadge = true),
+        // Kreyol IA : section Amis (Discord) masquée quand Discord n'est pas intégré.
+    ) + listOfNotNull(
+        DrawerItem("friends.title", "👥", AppRoute.Friends, friendsBadge = true)
+            .takeIf { com.armsx2.BuildConfig.DISCORD_ENABLED },
+    ) + listOf(
         DrawerItem("remoteplay.title", "📡", AppRoute.RemotePlay),
         // About left the settings tab strip: it is a read-only page, not a setting, and it sat in
         // the tab row costing a slot on every settings visit.

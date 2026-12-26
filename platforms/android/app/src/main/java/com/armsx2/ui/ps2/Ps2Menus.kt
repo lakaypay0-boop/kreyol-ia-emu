@@ -501,7 +501,10 @@ internal fun ps2SysconfNode(settings: SettingsViewModel, home: HomeViewModel): P
         Ps2Node.Action("patches", patchesTitle) { patches(null) },
         arcade,
         ra,
-        friends,
+    ) + listOfNotNull(
+        // Kreyol IA : Amis (Discord) masqué quand Discord n'est pas intégré.
+        friends.takeIf { com.armsx2.BuildConfig.DISCORD_ENABLED },
+    ) + listOf(
         remotePlay,
         news,
     ) + listOf(

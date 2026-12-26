@@ -134,7 +134,12 @@ tasks.matching { t ->
 // Private, optional Discord SDK location. Set by release CI; absent in every public clone.
 // Deliberately not a product flavour: one release variant, and the only difference is whether this
 // directory was there at build time.
-val armsx2DiscordSdkDir: String? =
+//
+// Kreyol IA : Discord n'est pas intégré. Le SDK est ignoré même si DISCORD_SDK_DIR est défini, donc
+// ni libarmsx2_discord.so ni l'.aar Discord ne sont compilés/empaquetés, et DISCORD_ENABLED = false
+// masque la section Amis dans l'interface.
+val kreyolDiscordEnabled = false
+val armsx2DiscordSdkDir: String? = if (!kreyolDiscordEnabled) null else
     (System.getenv("DISCORD_SDK_DIR") ?: providers.gradleProperty("DISCORD_SDK_DIR").orNull)
         ?.takeIf { File(it, "include/discordpp.h").isFile }
 
@@ -154,6 +159,8 @@ android {
         // updater instead of inferring it from versionCode magnitude.
         buildConfigField("String", "CHANNEL", "\"${armsx2Channel.get()}\"")
         buildConfigField("String", "GIT_COMMIT", "\"${armsx2GitCommit.get()}\"")
+        // Kreyol IA : Discord (présence + Amis) compilé hors de l'application.
+        buildConfigField("boolean", "DISCORD_ENABLED", "${kreyolDiscordEnabled && armsx2DiscordSdkDir != null}")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
