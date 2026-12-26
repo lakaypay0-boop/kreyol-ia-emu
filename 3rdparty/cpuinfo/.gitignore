@@ -3,6 +3,8 @@ build.ninja
 
 # Build objects and artifacts
 deps/
+# Kreyol IA : clog est requis par le build (source vendorisée)
+!deps/
 build/
 bin/
 lib/

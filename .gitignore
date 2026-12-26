@@ -14,6 +14,9 @@
 *.aps
 *.exe
 *.wav
+# Kreyol IA : sons livrés avec l'application (menu Android, succès RetroAchievements)
+!platforms/android/app/src/main/res/raw/*.wav
+!bin/resources/sounds/**/*.wav
 
 *.trace
 *.dump
