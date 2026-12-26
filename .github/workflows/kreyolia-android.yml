@@ -1,0 +1,123 @@
+# Kreyol IA Emu — APK Android arm64 de TEST (variante githubDebug).
+#
+# Ce que la compilation demande (vérifié dans le dépôt avant d'écrire ce fichier) :
+#   - JDK 17 (Gradle 9.4.1 / AGP 9.2.1)
+#   - SDK Android (compileSdk 37 : AGP télécharge la plateforme une fois les licences acceptées)
+#   - NDK 29.0.14206865 : valeur par défaut d'armsx2.ndkVersion dans app/build.gradle.kts
+#   - CMake 3.31.6 : version imposée par externalNativeBuild dans app/build.gradle.kts
+#   - dépendances de shaderc (glslang, SPIRV-Tools…) : non versionnées, récupérées par git-sync-deps
+#   - cible Rust aarch64-linux-android : librashader (shaders RetroArch), optionnel mais sinon désactivé
+#   - bash + make + réseau : FFmpeg (lecteur CD/DVD du mode PS2) est compilé à la configuration
+#   - aucun secret : le SDK Discord n'est pas utilisé (Discord non intégré)
+#
+# L'APK est signé avec une clé de debug. Sans le secret facultatif KREYOLIA_DEBUG_KEYSTORE_B64,
+# chaque exécution génère une nouvelle clé : il faut alors désinstaller l'APK précédent avant
+# d'installer le suivant. Ce n'est PAS un APK de distribution.
+name: Kreyol IA — APK Android (test)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'kreyol-ia/**'
+
+concurrency:
+  group: kreyolia-android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: APK arm64 githubDebug
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: platforms/android
+    steps:
+      # Le code natif (PCSX2 + NDK + objets de debug) dépasse vite l'espace libre du runner.
+      - name: Libérer de l'espace disque
+        working-directory: /
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift || true
+          df -h /
+
+      - uses: actions/checkout@v7
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: SDK Android
+        uses: android-actions/setup-android@v3
+        with:
+          # Le paquet "tools" par défaut n'existe plus chez Google.
+          packages: platform-tools
+
+      - name: NDK 29.0.14206865 + CMake 3.31.6
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "ndk;29.0.14206865" "cmake;3.31.6"
+          test -d "$ANDROID_HOME/ndk/29.0.14206865"
+          test -x "$ANDROID_HOME/cmake/3.31.6/bin/cmake"
+
+      - name: Dépendances de shaderc
+        run: python3 app/src/main/cpp/3rdparty/shaderc/utils/git-sync-deps
+
+      - name: Cible Rust Android (librashader)
+        run: rustup target add aarch64-linux-android
+
+      # Facultatif : une clé de debug fixe (keystore encodé en base64 dans un secret du dépôt)
+      # pour que chaque APK de test s'installe par-dessus le précédent.
+      - name: Clé de debug stable (si le secret existe)
+        env:
+          KS_B64: ${{ secrets.KREYOLIA_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            mkdir -p ~/.android
+            printf '%s' "$KS_B64" | base64 -d > ~/.android/debug.keystore
+            echo "Clé de debug du dépôt utilisée."
+          else
+            echo "Pas de secret KREYOLIA_DEBUG_KEYSTORE_B64 : clé de debug générée pour cette exécution."
+          fi
+
+      - name: Compiler l'APK githubDebug (arm64-v8a)
+        run: >
+          ./gradlew :app:assembleGithubDebug --stacktrace
+          -Pkreyolia.sourceUrl=${{ github.server_url }}/${{ github.repository }}
+          -Parmsx2.commit=${{ github.sha }}
+
+      - name: Vérifier l'APK
+        run: |
+          set -e
+          APK=$(ls app/build/outputs/apk/github/debug/*.apk | head -1)
+          echo "APK : $APK ($(du -h "$APK" | cut -f1))"
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$AAPT" dump badging "$APK" | grep -E "^package:|application-label:|native-code:" | tee badging.txt
+          grep -q "name='com.kreyolia.emu" badging.txt
+          grep -q "native-code: 'arm64-v8a'" badging.txt
+          "$AAPT" dump permissions "$APK" | tee permissions.txt
+          if grep -q REQUEST_INSTALL_PACKAGES permissions.txt; then echo "REQUEST_INSTALL_PACKAGES présent !"; exit 1; fi
+          if unzip -l "$APK" | grep -qi discord_partner_sdk; then echo "SDK Discord présent !"; exit 1; fi
+          unzip -l "$APK" | grep -q "lib/arm64-v8a/libemucore.so"
+          unzip -l "$APK" | grep -q "assets/i18n/ht.json"
+
+      - name: Publier l'APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: kreyolia-emu-arm64-githubDebug-${{ github.run_number }}
+          path: platforms/android/app/build/outputs/apk/github/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      # Tests JVM du code Kotlin (sans appareil), après la publication de l'APK.
+      - name: Tests unitaires Kotlin
+        continue-on-error: true
+        run: ./gradlew :app:testGithubDebugUnitTest --stacktrace
