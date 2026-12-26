@@ -49,14 +49,14 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
           cache: gradle
 
       - name: SDK Android
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           # Le paquet "tools" par défaut n'existe plus chez Google.
           packages: platform-tools
