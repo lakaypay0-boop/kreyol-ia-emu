@@ -2195,6 +2195,8 @@
   "about.pageSize": "Page mémoire",
   "about.pcsx2.title": "Projet PCSX2",
   "about.pcsx2.description": "ARMSX2 repose sur l’émulateur PCSX2 open source.",
+  "about.kreyolia.title": "Version Kreyol IA",
+  "about.kreyolia.description": "Cette application est une version d'ARMSX2 modifiée par Kreyol IA. Ce n'est pas une version officielle d'ARMSX2. Le code source de cette version, modifications comprises, est disponible ici sous licence GNU GPL v3.",
   "about.license.title": "Licence",
   "about.license.name": "Licence publique générale GNU v3",
   "about.license.description": "ARMSX2 est un logiciel libre : vous pouvez le partager et le modifier selon les termes de la Licence publique générale GNU, version 3 ou ultérieure. Il est fourni sans aucune garantie.",

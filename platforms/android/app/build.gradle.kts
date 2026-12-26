@@ -46,6 +46,12 @@ val armsx2ApplicationId = providers.gradleProperty("armsx2.applicationId").orEls
 // label (see ci-nightly.sh) so they install alongside the stable app instead of replacing
 // it; the updater reads CHANNEL to decide whether to follow nightly or stable releases.
 val armsx2Channel = providers.gradleProperty("armsx2.channel").orElse("stable")
+// Kreyol IA : dépôt du code source de CETTE version modifiée (GPLv3), affiché dans « À propos ».
+// Le workflow GitHub Actions passe -Pkreyolia.sourceUrl=https://github.com/<propriétaire>/<dépôt>,
+// donc le lien pointe toujours vers le dépôt qui a produit l'APK. La valeur par défaut sert aux
+// builds locaux : à remplacer par l'adresse réelle du dépôt une fois créé.
+val kreyolSourceUrl = providers.gradleProperty("kreyolia.sourceUrl").orElse("https://github.com/kreyol-ia/kreyol-ia-emu")
+    .map { url -> url.trim().takeIf { Regex("https://[A-Za-z0-9._~/-]+").matches(it) } ?: throw GradleException("kreyolia.sourceUrl invalide : $url") }
 // The commit this APK is built from, baked into BuildConfig.GIT_COMMIT so a problem report can name
 // it without depending on the native driver report (which is empty when the core was built outside
 // a git checkout). -Parmsx2.commit wins: a build from a copied source tree with no .git
@@ -160,6 +166,7 @@ android {
         buildConfigField("String", "CHANNEL", "\"${armsx2Channel.get()}\"")
         buildConfigField("String", "GIT_COMMIT", "\"${armsx2GitCommit.get()}\"")
         // Kreyol IA : Discord (présence + Amis) compilé hors de l'application.
+        buildConfigField("String", "KREYOLIA_SOURCE_URL", "\"${kreyolSourceUrl.get()}\"")
         buildConfigField("boolean", "DISCORD_ENABLED", "${kreyolDiscordEnabled && armsx2DiscordSdkDir != null}")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

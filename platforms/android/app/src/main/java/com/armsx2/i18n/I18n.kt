@@ -305,6 +305,9 @@ private val BASE_EN: Map<String, String> = mapOf(
     "about.pageSize" to "Memory page",
     "about.pcsx2.title" to "PCSX2 project",
     "about.pcsx2.description" to "ARMSX2 is built on the open-source PCSX2 emulator.",
+    // Kreyol IA : avis de modification (GPLv3 §5a) et lien vers le code source de cette version.
+    "about.kreyolia.title" to "Kreyol IA version",
+    "about.kreyolia.description" to "This app is a version of ARMSX2 modified by Kreyol IA. It is not an official ARMSX2 release. The source code of this version, including the changes, is available here under the GNU GPL v3.",
     "about.license.title" to "License",
     "about.license.name" to "GNU General Public License v3",
     "about.license.description" to "ARMSX2 is free software: you can share and change it under the GNU General Public License, version 3 or later. It comes with no warranty.",

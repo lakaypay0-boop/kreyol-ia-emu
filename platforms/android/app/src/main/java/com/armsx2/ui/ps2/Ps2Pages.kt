@@ -93,6 +93,8 @@ internal fun ps2AboutNode(): Ps2Node.Folder {
     val tagline = str("about.tagline")
     val buildTitle = str("about.build.title")
     val hardwareTitle = str("about.hardware.title")
+    val kreyolTitle = str("about.kreyolia.title")
+    val kreyolDesc = str("about.kreyolia.description")
     val repoTitle = str("about.repository.title")
     val repoDesc = str("about.repository.description")
     val pcsx2Title = str("about.pcsx2.title")
@@ -144,6 +146,8 @@ internal fun ps2AboutNode(): Ps2Node.Folder {
                     )
                 },
             )
+            // Kreyol IA : avis de modification et lien vers le code source de cette version.
+            add(textPage("about.kreyolia", kreyolTitle, "${com.armsx2.ui.about.KreyolNotice}. $kreyolDesc", com.armsx2.BuildConfig.KREYOLIA_SOURCE_URL))
             add(textPage("about.repo", repoTitle, repoDesc, "https://github.com/ARMSX2/ARMSX2"))
             add(textPage("about.pcsx2", pcsx2Title, pcsx2Desc, "https://github.com/PCSX2/pcsx2"))
             add(

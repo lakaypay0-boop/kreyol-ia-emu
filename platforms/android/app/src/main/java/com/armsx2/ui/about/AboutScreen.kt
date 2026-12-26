@@ -45,6 +45,8 @@ import com.armsx2.ui.settings.controllerFocusable
 
 private const val RepositoryUrl = "https://github.com/ARMSX2/ARMSX2"
 private const val Pcsx2RepositoryUrl = "https://github.com/PCSX2/pcsx2"
+// Kreyol IA : code source de cette version modifiée (injecté au build, voir build.gradle.kts).
+private val KreyolSourceUrl = com.armsx2.BuildConfig.KREYOLIA_SOURCE_URL
 
 @Composable
 fun AboutScreen(onBack: () -> Unit, viewModel: AboutViewModel = viewModel()) {
@@ -119,6 +121,15 @@ fun AboutScreen(onBack: () -> Unit, viewModel: AboutViewModel = viewModel()) {
                             }
                             hardware(Modifier.fillMaxWidth())
                         }
+                        // Kreyol IA : version modifiée, avec le lien vers son code source (GPLv3).
+                        ProjectCard(
+                            title = str("about.kreyolia.title"),
+                            repository = KreyolSourceUrl.removePrefix("https://"),
+                            description = KreyolNotice + ". " + str("about.kreyolia.description"),
+                            glyph = "KIA",
+                            controllerId = "about.kreyolia",
+                            onOpen = { uriHandler.openUri(KreyolSourceUrl) },
+                        )
                         if (compact) {
                             ProjectCard(
                                 title = str("about.repository.title"),

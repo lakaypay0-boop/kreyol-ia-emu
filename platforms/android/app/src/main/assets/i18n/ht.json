@@ -2532,6 +2532,8 @@
   "about.pageSize": "Paj memwa",
   "about.pcsx2.title": "Pwojè PCSX2",
   "about.pcsx2.description": "ARMSX2 bati sou emilatè open source PCSX2 a.",
+  "about.kreyolia.title": "Vèsyon Kreyol IA",
+  "about.kreyolia.description": "Aplikasyon sa a se yon vèsyon ARMSX2 Kreyol IA modifye. Se pa yon vèsyon ofisyèl ARMSX2. Kòd sous vèsyon sa a, ak tout chanjman yo, disponib la a anba lisans GNU GPL v3.",
   "about.license.title": "Lisans",
   "about.license.name": "GNU General Public License v3",
   "about.license.description": "ARMSX2 se yon lojisyèl lib: ou ka pataje l epi chanje l selon GNU General Public License, vèsyon 3 oswa pi resan. Li pa gen okenn garanti.",
