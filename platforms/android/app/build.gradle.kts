@@ -39,7 +39,8 @@ val armsx2MarchExtra = providers.gradleProperty("armsx2.marchExtra").orElse("")
 // interpreter bisect into the EE recompiler. Never set for a shipped build.
 val armsx2RecTestHooks = providers.gradleProperty("armsx2.recTestHooks").orElse("false")
 val armsx2PineDebugger = providers.gradleProperty("armsx2.pineDebugger").map { it.toBooleanStrict() }
-val armsx2ApplicationId = providers.gradleProperty("armsx2.applicationId").orElse("com.armsx2")
+// Kreyol IA : identifiant par défaut com.kreyolia.emu (le namespace Kotlin reste com.armsx2).
+val armsx2ApplicationId = providers.gradleProperty("armsx2.applicationId").orElse("com.kreyolia.emu")
 // Distribution channel, baked into BuildConfig so the app knows which release stream it belongs to
 // without guessing from the version string. "nightly" builds ship a distinct applicationId and
 // label (see ci-nightly.sh) so they install alongside the stable app instead of replacing

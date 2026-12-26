@@ -7,4 +7,9 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- Kreyol IA -->
+    <color name="kreyolia_navy">#FF060E24</color>
+    <color name="kreyolia_navy_light">#FF12264A</color>
+    <color name="kreyolia_gold">#FFD4A63A</color>
+    <color name="kreyolia_turquoise">#FF2EC4C6</color>
 </resources>
