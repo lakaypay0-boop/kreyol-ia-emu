@@ -43,6 +43,7 @@ object I18n {
         AppLanguage("es", "Spanish", "Español"),
         AppLanguage("pt-BR", "Portuguese (Brazil)", "Português (Brasil)"),
         AppLanguage("fr", "French", "Français"),
+        AppLanguage("ht", "Haitian Creole", "Kreyòl Ayisyen"),
         AppLanguage("de", "German", "Deutsch"),
         AppLanguage("it", "Italian", "Italiano"),
         AppLanguage("ru", "Russian", "Русский"),
