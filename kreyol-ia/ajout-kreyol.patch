@@ -1,0 +1,10 @@
+--- a/platforms/android/app/src/main/java/com/armsx2/i18n/I18n.kt
++++ b/platforms/android/app/src/main/java/com/armsx2/i18n/I18n.kt
+@@ -43,6 +43,7 @@
+         AppLanguage("es", "Spanish", "Español"),
+         AppLanguage("pt-BR", "Portuguese (Brazil)", "Português (Brasil)"),
+         AppLanguage("fr", "French", "Français"),
++        AppLanguage("ht", "Haitian Creole", "Kreyòl Ayisyen"),
+         AppLanguage("de", "German", "Deutsch"),
+         AppLanguage("it", "Italian", "Italiano"),
+         AppLanguage("ru", "Russian", "Русский"),
