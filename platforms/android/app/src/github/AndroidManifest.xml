@@ -19,21 +19,10 @@
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
 
-    <!-- In-app GitHub-release updater (github flavor only) — install the downloaded APK. -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-
-    <!-- FileProvider that hands the downloaded update APK to the package installer. Github flavor
-         only (merged into the main <application>); never present in the play build. -->
-    <application>
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.updateprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/update_paths" />
-        </provider>
-    </application>
+    <!-- Kreyol IA : updater intégré désactivé (IN_APP_UPDATER = false). REQUEST_INSTALL_PACKAGES
+         et le FileProvider "updateprovider" sont retirés ; la ligne ci-dessous garantit qu'aucune
+         bibliothèque ne réintroduit la permission lors de la fusion des manifestes. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:node="remove" />
 
 </manifest>

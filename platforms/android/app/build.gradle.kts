@@ -299,7 +299,11 @@ android {
             // In-app GitHub-release updater. Github flavor only — Play forbids self-updating,
             // so the real updater + REQUEST_INSTALL_PACKAGES live in src/github and this stays
             // false for play (which uses the src/play no-op stub).
-            buildConfigField("boolean", "IN_APP_UPDATER", "true")
+            // Kreyol IA : désactivé. L'updater lit les releases GitHub d'ARMSX2/ARMSX2 et proposerait
+            // d'installer l'APK ARMSX2 d'origine par-dessus cette version modifiée. La permission
+            // REQUEST_INSTALL_PACKAGES et le FileProvider de mise à jour sont aussi retirés de
+            // src/github/AndroidManifest.xml.
+            buildConfigField("boolean", "IN_APP_UPDATER", "false")
             // LSFG frame generation is in both flavours. Its code comes from Eden and lsfg-vk
             // (GPL-3.0-or-later) and DXVK (zlib); nothing from a "No Play Store" app. It runs only
             // on the Lossless.dll the user imports from their own copy, so nothing of Lossless
