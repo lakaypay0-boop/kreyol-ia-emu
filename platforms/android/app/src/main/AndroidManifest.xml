@@ -205,14 +205,11 @@
             </intent-filter>
         </activity-alias>
 
-        <receiver
-            android:name=".RetroAchievementsHostOverrideReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="${applicationId}.action.SET_RETROACHIEVEMENTS_HOST_OVERRIDE" />
-                <action android:name="${applicationId}.action.CLEAR_RETROACHIEVEMENTS_HOST_OVERRIDE" />
-            </intent-filter>
-        </receiver>
+        <!-- Kreyol IA : RetroAchievementsHostOverrideReceiver n'est plus déclaré ici. Exporté sans
+             permission, il laissait n'importe quelle application rediriger RetroAchievements vers
+             un serveur 127.0.0.1 qu'elle contrôle et y recevoir le jeton / mot de passe RA.
+             Il est absent des builds release et n'existe qu'en debug, protégé par une permission
+             de signature (voir src/debug/AndroidManifest.xml). -->
 
         <provider
             android:name=".data.library.RecentGamesContentProvider"

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kreyol IA — builds debug uniquement (githubDebug, playDebug).
+
+  RetroAchievementsHostOverrideReceiver redirige le client RetroAchievements vers un proxy local
+  (http://127.0.0.1:<port>). Dans ARMSX2 il était exporté sans permission : une application
+  quelconque pouvait ouvrir un port local, y rediriger RA et récupérer le jeton ou le mot de passe
+  envoyé à la connexion.
+
+  Release : le récepteur n'est déclaré nulle part, il est donc injoignable.
+  Debug : il reste disponible pour les tests, mais seul un expéditeur signé avec la MÊME clé que
+  l'application (protectionLevel="signature") peut lui envoyer une intention.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <permission
+        android:name="${applicationId}.permission.RETROACHIEVEMENTS_HOST_OVERRIDE"
+        android:protectionLevel="signature" />
+
+    <application>
+        <receiver
+            android:name="com.armsx2.RetroAchievementsHostOverrideReceiver"
+            android:exported="true"
+            android:permission="${applicationId}.permission.RETROACHIEVEMENTS_HOST_OVERRIDE">
+            <intent-filter>
+                <action android:name="${applicationId}.action.SET_RETROACHIEVEMENTS_HOST_OVERRIDE" />
+                <action android:name="${applicationId}.action.CLEAR_RETROACHIEVEMENTS_HOST_OVERRIDE" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
